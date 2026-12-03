@@ -1,6 +1,45 @@
 # Development progress
 
-Date: 2026-10-25
+Date: 2026-12-03
+
+## Buildroot Orange Pi Zero 3 target (image built; hardware validation pending)
+
+- Reused the existing Buildroot submodule and its H618 Orange Pi Zero 3 boot
+  chain/device-tree support rather than creating a separate bootloader port.
+- Added `orangepizero3_defconfig`, an H618 kernel fragment, a GPT image layout
+  with a PC-editable FAT configuration partition and journaled ext4 rootfs,
+  and board-specific BusyBox/SysV startup scripts.
+- Added pinned external packages for the Armbian UWE5622 modules and radio
+  firmware, plus Orange Pi's published `hciattach_opi` helper. Firmware blobs
+  and the helper are fetched from upstream and are not vendored in this repo;
+  upstream redistribution terms need to be honored.
+- Reused the project's AOA patches, aawgd and umtprd. Buildroot BlueZ is
+  configured to omit SAP because it collided with RFCOMM channel 8 on the
+  working Armbian setup. Radio startup mirrors the verified `/dev/ttyBT0` /
+  `hciattach_opi -s 1500000 ... sprd` flow.
+- Added the `opi3` Docker Compose build service and Buildroot instructions.
+- Buildroot defconfig parsing passed. The complete cross-build passed, including
+  the Linux 6.12.20 kernel, AOA patches, UWE5622 modules, `aawgd`, `umtprd`,
+  firmware, Orange Pi HCI helper, U-Boot/ATF and final GPT image generation.
+- The AOA patch series needed 6.12 compatibility fixes for the HID API and
+  duplicate handler symbols. The historical `android_work` workqueue report
+  motivated a patch that removes unused configfs USB_STATE worker scheduling;
+  this is only a mitigation hypothesis until the Buildroot image is exercised.
+- Verified the generated GPT header and partition-array CRCs, FAT boot label,
+  rootfs PARTUUID reference, and presence of `sprdwl_ng.ko`,
+  `uwe5622_bsp_sdio.ko`, and `sprdbt_tty.ko`. The generated image is
+  `images/sdcard-orangepizero3.img` (320.9 MiB), SHA-256
+  `3a90fb95e98aa14e48d85fbd0ab8810c7900800476369949bd5fb399cd5a343f`.
+- The local image contains the user's public SSH key for headless access. Its
+  `authorized_keys` file is ignored by Git; the private key is not copied into
+  the image or repository.
+- No Buildroot image has been written to the microSD or booted on the board.
+  Pending hardware tests: boot, SSH, UDC/gadget enumeration, UWE5622 radio and
+  Bluetooth, 5 GHz AP, phone pairing, AOA handshake, car operation, reconnection,
+  abrupt power removal and filesystem recovery. Armbian success does not
+  validate Buildroot runtime behavior.
+- Next: install the image on the microSD and boot the board, then validate the
+  radio, AOA and vehicle sequence while collecting persistent logs.
 
 ## Latest hardware validation (2026-10-25)
 

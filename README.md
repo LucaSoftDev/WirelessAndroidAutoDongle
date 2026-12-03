@@ -19,7 +19,7 @@ This is currently tested and built for the following Raspberry Pi boards support
 
 ### Orange Pi Zero 3
 
-The Orange Pi Zero 3 works as a Wireless Android Auto dongle with Armbian. See the [port guide](port/orangepi-zero3/README.md) for setup instructions.
+The Orange Pi Zero 3 works as a Wireless Android Auto dongle with Armbian. See the [Armbian port guide](port/orangepi-zero3/README.md) for the working prototype and the experimental [Buildroot target](aa_wireless_dongle/board/orangepizero3/README.md) for image build instructions.
 
 In theory, this can be extended to more hardware in future with these basic requirements.
 

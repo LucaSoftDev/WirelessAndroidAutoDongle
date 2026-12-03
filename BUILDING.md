@@ -23,6 +23,24 @@ You can also use the `bash` service for more control over the build process and 
 $ docker compose run --rm bash
 ```
 
+### Orange Pi Zero 3 (experimental Buildroot port)
+
+Initialize the Buildroot submodule and build the ARM64 image with Docker:
+
+```sh
+git submodule update --init buildroot
+docker compose run --rm --build opi3
+```
+
+The image is copied to `images/sdcard-orangepizero3.img`; this command does not
+write an SD card. The first build downloads the Buildroot toolchain, Linux 6.12,
+the H618 boot chain, the UWE5622 driver/firmware repositories and Orange Pi's
+Bluetooth HCI helper, so it needs network access and several gigabytes of free
+disk space. Inspect `aa_wireless_dongle/board/orangepizero3/README.md` before
+using the image: it is an experimental Buildroot target and still requires
+physical validation of AOA, radio startup, car power behavior and recovery from
+abrupt power cuts.
+
 ## Build with manual setup
 Once you have a recursive clone, you can manually build using the following set of commands.
 
@@ -40,3 +58,4 @@ Use one of the following defconfig for the board you intend to use:
 - `raspberrypizero2w_defconfig` - Raspberry Pi Zero 2 W
 - `raspberrypi3a_defconfig` - Raspberry Pi 3A+
 - `raspberrypi4_defconfig` - Raspberry Pi 4
+- `orangepizero3_defconfig` - Orange Pi Zero 3 (experimental)
