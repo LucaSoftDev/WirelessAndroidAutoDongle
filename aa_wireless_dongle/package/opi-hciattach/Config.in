@@ -1,0 +1,7 @@
+config BR2_PACKAGE_OPI_HCIATTACH
+	bool "Orange Pi hciattach_opi firmware helper"
+	depends on BR2_aarch64
+	help
+	  Install the prebuilt arm64 hciattach_opi binary published in the
+	  Orange Pi build repository. Its source is not published; see the
+	  Orange Pi repository's terms before redistributing images containing it.

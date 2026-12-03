@@ -1,0 +1,1 @@
+LABEL=WirelessAA /boot vfat defaults,noatime 0 2

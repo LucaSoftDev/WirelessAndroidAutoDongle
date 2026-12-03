@@ -1,0 +1,18 @@
+#!/bin/sh
+# Load the Orange Pi Zero 3's SDIO combo-radio modules before networking.
+
+case "$1" in
+	start)
+		modprobe sunxi_addr 2>/dev/null || true
+		modprobe uwe5622_bsp_sdio
+		modprobe sprdwl_ng
+		modprobe sprdbt_tty
+		modprobe -a musb_hdrc libcomposite 2>/dev/null || true
+		;;
+	*)
+		echo "Usage: $0 {start}" >&2
+		exit 1
+		;;
+esac
+
+exit 0

@@ -6,3 +6,4 @@
 *.proto text eol=lf
 aa_wireless_dongle/** text eol=lf
 aa_wireless_dongle/**/.empty -text
+aa_wireless_dongle/patches/linux/*.patch whitespace=-blank-at-eol,-space-before-tab

@@ -38,6 +38,12 @@ services:
     environment:
       - BOARD_NAME=raspberrypi5
 
+  opi3:
+    <<: *generate_image
+    command: bash /app/aa_wireless_dongle/board/orangepizero3/build-image.sh
+    environment:
+      - BOARD_NAME=orangepizero3
+
 volumes:
   dl:
   output:

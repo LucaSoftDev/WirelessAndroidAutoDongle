@@ -1,4 +1,7 @@
 menu "Packages"
     source "$BR2_EXTERNAL_AA_WIRELESS_DONGLE_PATH/package/aawg/Config.in"
     source "$BR2_EXTERNAL_AA_WIRELESS_DONGLE_PATH/package/dbus-cxx-custom/Config.in"
+    source "$BR2_EXTERNAL_AA_WIRELESS_DONGLE_PATH/package/uwe5622/Config.in"
+    source "$BR2_EXTERNAL_AA_WIRELESS_DONGLE_PATH/package/opi-hciattach/Config.in"
+    source "$BR2_EXTERNAL_AA_WIRELESS_DONGLE_PATH/package/uwe5622-firmware/Config.in"
 endmenu

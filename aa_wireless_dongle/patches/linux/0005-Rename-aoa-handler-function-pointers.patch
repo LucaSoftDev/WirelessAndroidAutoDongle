@@ -1,0 +1,57 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+Subject: [PATCH] usb: accessory: avoid handler symbol collisions
+
+The registration function pointers share names with the AOA handler
+functions when CONFIG_USB_F_ACC is built in. Use distinct names.
+
+---
+ drivers/usb/gadget/configfs.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/usb/gadget/configfs.c
+--- a/drivers/usb/gadget/configfs.c
++++ b/drivers/usb/gadget/configfs.c
+--- a/drivers/usb/gadget/configfs.c
++++ b/drivers/usb/gadget/configfs.c
+@@ -17,15 +17,15 @@
+ #include <linux/usb/ch9.h>
+ 
+ #ifdef CONFIG_USB_CONFIGFS_F_ACC
+-int (*acc_ctrlrequest_composite)(struct usb_composite_dev *cdev, const struct usb_ctrlrequest *ctrl) = NULL;
+-void (*acc_disconnect)(void) = NULL;
++int (*acc_ctrlrequest_composite_handler)(struct usb_composite_dev *cdev, const struct usb_ctrlrequest *ctrl) = NULL;
++void (*acc_disconnect_handler)(void) = NULL;
+ 
+ void register_acc_handlers(
+ 	int (*ctrlrequest_handler)(struct usb_composite_dev *cdev, const struct usb_ctrlrequest *ctrl),
+ 	void (*disconnect_handler)(void)
+ ) {
+-	acc_ctrlrequest_composite = ctrlrequest_handler;
+-	acc_disconnect = disconnect_handler;
++	acc_ctrlrequest_composite_handler = ctrlrequest_handler;
++	acc_disconnect_handler = disconnect_handler;
+ }
+ EXPORT_SYMBOL_GPL(register_acc_handlers);
+ 
+@@ -1966,8 +1966,8 @@
+ 	}
+ 
+ #ifdef CONFIG_USB_CONFIGFS_F_ACC
+-	if (value < 0 && acc_ctrlrequest_composite != NULL)
+-		value = acc_ctrlrequest_composite(cdev, c);
++	if (value < 0 && acc_ctrlrequest_composite_handler != NULL)
++		value = acc_ctrlrequest_composite_handler(cdev, c);
+ #endif
+ 
+ 	if (value < 0)
+@@ -2024,8 +2024,8 @@
+ 	 * accessory function is not actually enabled,
+ 	 * so we need to inform it when we are disconnected.
+ 	 */
+-	if (acc_disconnect != NULL) {
+-		acc_disconnect();
++	if (acc_disconnect_handler != NULL) {
++		acc_disconnect_handler();
+ 	}
+ #endif
+ 	gi = container_of(cdev, struct gadget_info, cdev);

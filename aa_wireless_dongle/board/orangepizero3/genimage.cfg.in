@@ -1,0 +1,38 @@
+image boot.vfat {
+	vfat {
+		label = "WirelessAA"
+		files = {
+			"opi3-boot/Image",
+			"opi3-boot/sun50i-h618-orangepi-zero3.dtb",
+			"opi3-boot/extlinux",
+			"opi3-boot/aawgd.conf"
+		}
+	}
+	size = 64M
+}
+
+image sdcard.img {
+	hdimage {
+		partition-table-type = "gpt"
+	}
+
+	partition u-boot {
+		in-partition-table = false
+		image = "u-boot-sunxi-with-spl.bin"
+		offset = 8K
+		size = 1000K
+		holes = {"(0; 9216)"}
+	}
+
+	partition boot {
+		partition-type-uuid = C12A7328-F81F-11D2-BA4B-00A0C93EC93B
+		bootable = "true"
+		image = "boot.vfat"
+	}
+
+	partition rootfs {
+		partition-type-uuid = 0FC63DAF-8483-4772-8E79-3D69D8477DE4
+		image = "rootfs.ext4"
+		partition-uuid = "@ROOTFS_PARTUUID@"
+	}
+}

@@ -1,0 +1,11 @@
+config BR2_PACKAGE_UWE5622
+	bool "uwe5622 wireless driver modules"
+	depends on BR2_LINUX_KERNEL
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	help
+	  Out-of-tree Wi-Fi and Bluetooth TTY modules for the Allwinner AW859A /
+	  Unisoc UWE5622 combo chip. This builds the driver modules; install the
+	  board firmware and Bluetooth HCI attach helper as separate packages.
+
+comment "uwe5622 modules need a Linux kernel"
+	depends on !BR2_LINUX_KERNEL

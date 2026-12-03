@@ -1,0 +1,27 @@
+#!/bin/sh
+# Attach the onboard Spreadtrum HCI transport after sprdbt_tty creates ttyBT0.
+
+case "$1" in
+	start)
+		rfkill unblock all 2>/dev/null || true
+		tries=0
+		while [ ! -c /dev/ttyBT0 ] && [ "$tries" -lt 20 ]; do
+			sleep 0.5
+			tries=$((tries + 1))
+		done
+		if [ ! -c /dev/ttyBT0 ]; then
+			echo "AW859A Bluetooth: /dev/ttyBT0 did not appear" >&2
+			exit 1
+		fi
+		/usr/bin/hciattach_opi -s 1500000 /dev/ttyBT0 sprd
+		;;
+	stop)
+		killall hciattach_opi 2>/dev/null || true
+		;;
+	*)
+		echo "Usage: $0 {start|stop}" >&2
+		exit 1
+		;;
+esac
+
+exit 0

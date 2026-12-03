@@ -1,0 +1,8 @@
+config BR2_PACKAGE_UWE5622_FIRMWARE
+	bool "UWE5622 firmware (Armbian firmware collection)"
+	depends on BR2_aarch64
+	help
+	  Install the UWE5622 radio firmware and Wi-Fi calibration data from
+	  Armbian's firmware collection. These files include proprietary blobs
+	  with their own redistribution terms; review the upstream LICENSES and
+	  firmware repository terms before sharing generated images.

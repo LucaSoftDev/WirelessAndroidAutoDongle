@@ -68,8 +68,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
 index 4c639e9ddedc..77abfbfd2f32 100644
 --- a/drivers/usb/gadget/configfs.c
 +++ b/drivers/usb/gadget/configfs.c
-@@ -13,1 +13,27 @@
- #include "u_os_desc.h"
+@@ -13,0 +14,26 @@
 +#ifdef CONFIG_USB_CONFIGFS_UEVENT
 +#include <linux/platform_device.h>
 +#include <linux/kdev_t.h>

@@ -1,0 +1,2 @@
+# SAP reserves RFCOMM channel 8 on some BlueZ builds, colliding with aawgd.
+BLUETOOTHD_ARGS="-n --noplugin=sap"
